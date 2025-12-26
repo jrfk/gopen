@@ -1,0 +1,8 @@
+# Rust / Cargo
+target/
+Cargo.lock
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
