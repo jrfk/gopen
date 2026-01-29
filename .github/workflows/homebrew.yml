@@ -17,9 +17,24 @@ jobs:
       - name: Download release assets
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          tag="${GITHUB_REF_NAME}"
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "gopen-*.tar.gz"
+          set +e
+          for attempt in {1..12}; do
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "gopen-*.tar.gz"
+            status=$?
+            if [ "$status" -eq 0 ]; then
+              break
+            fi
+            echo "Release assets not available yet for $RELEASE_TAG (attempt $attempt/12). Retrying in 10s..."
+            sleep 10
+          done
+          set -e
+
+          if ! ls gopen-*.tar.gz >/dev/null 2>&1; then
+            echo "Release assets not found for $RELEASE_TAG"
+            exit 1
+          fi
           ls -la gopen-*.tar.gz
 
           macos_asset=$(ls gopen-macos-*.tar.gz | head -n 1)
@@ -37,9 +52,12 @@ jobs:
           token: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
           path: tap
 
+      - name: Ensure formula directory
+        run: mkdir -p "tap/Formula"
+
       - name: Update formula
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="${RELEASE_TAG#v}"
           macos_asset="${MACOS_ASSET}"
           linux_asset="${LINUX_ASSET}"
 
@@ -80,5 +98,5 @@ jobs:
             echo "No formula changes to commit."
             exit 0
           fi
-          git -C tap commit -m "Update gopen formula to v${GITHUB_REF_NAME#v}"
+          git -C tap commit -m "Update gopen formula to v${RELEASE_TAG#v}"
           git -C tap push
