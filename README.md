@@ -1,41 +1,157 @@
 # gopen
 
-Google Cloud Console の各サービスを素早く開くための Rust 製 CLI ツールです。
+[![CI](https://github.com/jrfk/gopen/actions/workflows/ci.yml/badge.svg)](https://github.com/jrfk/gopen/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-## インストール
-- GitHub リリースのアセットから OS/アーキテクチャに合う `gopen-<os>-<arch>.tar.gz` を取得し、展開してバイナリを PATH 上に配置します。
-  - 例（macOS, bash/zsh）:
-    ```sh
-    tar -xzf gopen-macos-$(uname -m).tar.gz
-    sudo mv gopen /usr/local/bin/
-    ```
-  - 例（Linux, bash）:
-    ```sh
-    tar -xzf gopen-linux-$(uname -m).tar.gz
-    sudo mv gopen /usr/local/bin/
-    ```
-- Cargo から入れる場合: `cargo install --locked --path .`
+**Fast CLI tool to open Google Cloud Console services**
 
-## 補完スクリプト
-- 補完生成: `gopen generate-completion <shell>`（`bash` / `zsh` / `fish` / `powershell` / `elvish`）
-- 設置例:
-  - zsh: `gopen generate-completion zsh > ~/.zsh/completions/_gopen && autoload -U compinit && compinit`
-  - bash: `gopen generate-completion bash | sudo tee /etc/bash_completion.d/gopen`
-  - fish: `gopen generate-completion fish > ~/.config/fish/completions/gopen.fish`
+`gopen` is a Rust-based command-line tool that lets you quickly open Google Cloud Console services from your terminal. No more clicking through web interfaces—just type a command and jump directly to the service you need.
 
-## 使い方
-- サービスを開く: `gopen run <project_id>`（省略時は設定/`gcloud`設定を自動解決）
-- 一覧表示: `gopen --list`
-- API ドキュメントを開く: `gopen --open-api run`
-- 前回のサービスを再オープン: `gopen last`
+[📖 Documentation](https://jrfk.github.io/gopen/) | [日本語ドキュメント](https://jrfk.github.io/gopen/ja/)
 
-## リリース運用
-- タグ命名規則: `v<MAJOR>.<MINOR>.<PATCH>`（例: `v0.1.0`）。main ブランチでタグを作成し、`git tag v0.1.0 && git push origin v0.1.0` としてリリースを開始します。
-- GitHub Actions がタグに反応して各 OS のリリースビルドを生成し、リリースにアセットとして添付します。
+## ✨ Features
 
-## 開発メモ
-- ビルド: `just build`（または `cargo build`）
-- リリースビルド: `just release`（または `cargo build --release`）
-- インストール: `just install`
-- Lint: `cargo clippy --all-targets --all-features -- -D warnings`
-- フォーマット: `cargo fmt`
+- ⚡ **Fast**: Snappy startup for quick jumps
+- 🚀 **Service Aliases**: Use short names like `bq` for BigQuery, `gcs` for Cloud Storage
+- ⚙️ **Smart Project Detection**: Automatically resolves project ID from config or `gcloud`
+- 🔁 **Last Service**: Quickly reopen your last accessed service
+- 📖 **API Docs**: Open service documentation with a single command
+- 🐚 **Shell Completion**: Tab completion for services and project IDs
+- 📦 **Cross-Platform**: Works on macOS, Linux, and Windows
+
+## 🚀 Quick Start
+
+### Installation
+
+**From GitHub Releases (Recommended)**
+
+```bash
+# macOS
+curl -LO https://github.com/jrfk/gopen/releases/latest/download/gopen-macos-$(uname -m).tar.gz
+tar -xzf gopen-macos-$(uname -m).tar.gz
+sudo mv gopen /usr/local/bin/
+
+# Linux
+curl -LO https://github.com/jrfk/gopen/releases/latest/download/gopen-linux-$(uname -m).tar.gz
+tar -xzf gopen-linux-$(uname -m).tar.gz
+sudo mv gopen /usr/local/bin/
+```
+
+**From Source (Cargo)**
+
+```bash
+cargo install gopen
+```
+
+### Usage
+
+```bash
+# Open BigQuery with project from config/gcloud
+gopen bq
+
+# Open Cloud Storage with specific project
+gopen gcs my-project-id
+
+# List supported services
+gopen --list
+
+# Open API documentation
+gopen --open-api run
+
+# Reopen last service
+gopen last
+```
+
+### Shell Completion
+
+```bash
+# Zsh
+gopen generate-completion zsh > ~/.zsh/completions/_gopen
+autoload -U compinit && compinit
+
+# Bash
+gopen generate-completion bash | sudo tee /etc/bash_completion.d/gopen
+
+# Fish
+gopen generate-completion fish > ~/.config/fish/completions/gopen.fish
+```
+
+## 📋 Supported Services
+
+| Service | Command | Aliases |
+|---------|---------|---------|
+| BigQuery | `gopen bigquery` | `bq` |
+| Cloud Run | `gopen run` | `cloudrun` |
+| IAM & Admin | `gopen iam` | - |
+| Cloud Storage | `gopen storage` | `gcs` |
+| Cloud Logging | `gopen logs` | - |
+| Dashboard | `gopen dashboard` | `home` |
+
+All service names and aliases are case-insensitive.
+
+## ⚙️ Configuration
+
+Default project can be configured in:
+- **Linux**: `~/.config/gopen/config.toml`
+- **macOS**: `~/Library/Application Support/gopen/config.toml`
+- **Windows**: `%APPDATA%\gopen\config.toml`
+
+```toml
+default_project = "my-gcp-project"
+```
+
+## 🛠️ Development
+
+```bash
+# Clone repository
+git clone https://github.com/jrfk/gopen.git
+cd gopen
+
+# Build
+cargo build
+
+# Run tests
+cargo test
+
+# Test coverage: 91.23% (102 tests)
+cargo tarpaulin
+
+# Lint
+cargo clippy --all-targets --all-features -- -D warnings
+
+# Format
+cargo fmt
+```
+
+## 📚 Documentation
+
+Full documentation is available at:
+- **English**: https://jrfk.github.io/gopen/
+- **日本語**: https://jrfk.github.io/gopen/ja/
+
+Topics covered:
+- [Installation Guide](https://jrfk.github.io/gopen/installation/)
+- [Usage Guide](https://jrfk.github.io/gopen/usage/)
+- [Configuration](https://jrfk.github.io/gopen/configuration/)
+- [Supported Services](https://jrfk.github.io/gopen/services/)
+- [Development Guide](https://jrfk.github.io/gopen/development/)
+
+## 🤝 Contributing
+
+Contributions are welcome! Please see the [Development Guide](https://jrfk.github.io/gopen/development/) for details.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+## 🙏 Acknowledgments
+
+- Built with [Rust](https://www.rust-lang.org/)
+- CLI powered by [clap](https://github.com/clap-rs/clap)
+- Documentation built with [Zensical](https://zensical.org/)

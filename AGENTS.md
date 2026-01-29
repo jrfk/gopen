@@ -33,3 +33,10 @@
 - Never commit real project IDs, credentials, or local config files; `.config/gopen` contents stay local.
 - Ensure `gcloud` is available on PATH when exercising project detection; document alternatives or fallbacks if adding new external dependencies.
 - Handle config read/write failures defensively; preserve user data and prefer informative errors over silent defaults.
+
+## Active Technologies
+- Rust 2024 (MSRV 1.74+) + clap, clap_complete, anyhow, open, toml, serde, dirs (001-sync-gopen-spec)
+- Files (`~/.config/gopen/config.toml`, `~/.cache/gopen/projects.json`) (001-sync-gopen-spec)
+
+## Recent Changes
+- 001-sync-gopen-spec: Added Rust 2024 (MSRV 1.74+) + clap, clap_complete, anyhow, open, toml, serde, dirs
