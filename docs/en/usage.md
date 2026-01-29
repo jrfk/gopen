@@ -140,6 +140,14 @@ gopen gc<Tab>     # Completes to 'gcs'
 gopen <Tab><Tab>  # Shows all available services
 ```
 
+**Complete project IDs (requires gcloud):**
+```bash
+gopen init
+gopen generate-completion zsh > ~/.zsh/completions/_gopen
+```
+
+After that, `gopen <service> <Tab>` will suggest cached project IDs.
+
 ## Command Reference
 
 ### Flags
@@ -156,6 +164,7 @@ gopen <Tab><Tab>  # Shows all available services
 | Command | Description | Example |
 |---------|-------------|---------|
 | `last` | Reopen last service | `gopen last` |
+| `init` | Initialize project cache for completion | `gopen init` |
 | `generate-completion <SHELL>` | Generate shell completion | `gopen generate-completion zsh` |
 
 ## Examples

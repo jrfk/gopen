@@ -151,6 +151,14 @@ gopen gc<Tab>     # 'gcs' に補完
 gopen <Tab><Tab>  # 利用可能な全サービスを表示
 ```
 
+**プロジェクトIDの補完（gcloud が必要）：**
+```bash
+gopen init
+gopen generate-completion zsh > ~/.zsh/completions/_gopen
+```
+
+その後、`gopen <service> <Tab>` でキャッシュ済みのプロジェクトIDが候補に出ます。
+
 ## コマンドリファレンス
 
 ### フラグ
@@ -167,6 +175,7 @@ gopen <Tab><Tab>  # 利用可能な全サービスを表示
 | コマンド | 説明 | 例 |
 |---------|-------------|---------|
 | `last` | 最後のサービスを再オープン | `gopen last` |
+| `init` | 補完用プロジェクトキャッシュを作成 | `gopen init` |
 | `generate-completion <シェル>` | シェル補完を生成 | `gopen generate-completion zsh` |
 
 ## 使用例
