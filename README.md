@@ -11,7 +11,7 @@
 
 ## ✨ Features
 
-- ⚡ **Fast**: Sub-100ms startup time
+- ⚡ **Fast**: Snappy startup for quick jumps
 - 🚀 **Service Aliases**: Use short names like `bq` for BigQuery, `gcs` for Cloud Storage
 - ⚙️ **Smart Project Detection**: Automatically resolves project ID from config or `gcloud`
 - 🔁 **Last Service**: Quickly reopen your last accessed service

@@ -266,7 +266,12 @@ fn build_console_url(service: Service, project_id: &str) -> String {
 }
 
 fn config_path() -> Result<PathBuf> {
-    let mut path = config_dir().context("Config directory not found")?;
+    let base = config_dir().context("Config directory not found")?;
+    config_path_in(base)
+}
+
+fn config_path_in(base: PathBuf) -> Result<PathBuf> {
+    let mut path = base;
     path.push("gopen");
     fs::create_dir_all(&path)?;
     path.push("config.toml");
@@ -1123,22 +1128,19 @@ last_service = "Bigquery"
 
     #[test]
     fn test_config_path_returns_valid_path() {
-        let path = config_path();
-        assert!(path.is_ok());
-
-        let path = path.unwrap();
+        let temp_dir = tempfile::tempdir().unwrap();
+        let path = config_path_in(temp_dir.path().to_path_buf()).unwrap();
         assert!(path.to_string_lossy().contains("gopen"));
         assert!(path.to_string_lossy().ends_with("config.toml"));
     }
 
     #[test]
     fn test_config_path_creates_directory() {
-        // This test verifies config_path creates the gopen directory
-        let path = config_path().unwrap();
+        let temp_dir = tempfile::tempdir().unwrap();
+        let path = config_path_in(temp_dir.path().to_path_buf()).unwrap();
         let parent = path.parent().unwrap();
-
-        // The directory should exist after calling config_path
-        assert!(parent.exists() || parent.to_string_lossy().contains("gopen"));
+        assert!(parent.exists());
+        assert!(parent.to_string_lossy().ends_with("gopen"));
     }
 
     // ============================================================

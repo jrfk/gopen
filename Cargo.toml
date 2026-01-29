@@ -11,7 +11,7 @@ homepage = "https://github.com/jrfk/gopen"
 documentation = "https://docs.rs/gopen"
 keywords = ["gcp", "gcloud", "cli", "console"]
 categories = ["command-line-utilities"]
-rust-version = "1.74"
+rust-version = "1.85"
 
 [dependencies]
 clap = { version = "4.5", features = ["derive", "cargo", "env", "wrap_help", "string"] }
