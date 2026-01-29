@@ -16,7 +16,8 @@
 - ⚙️ **Smart Project Detection**: Automatically resolves project ID from config or `gcloud`
 - 🔁 **Last Service**: Quickly reopen your last accessed service
 - 📖 **API Docs**: Open service documentation with a single command
-- 🐚 **Shell Completion**: Tab completion for services and project IDs
+- 🧭 **Service Discovery**: `Tab` or `gopen --list` to browse services
+- 🐚 **Shell Completion**: `Tab` completes services; run `gopen init` to enable project ID completion
 - 📦 **Cross-Platform**: Works on macOS, Linux, and Windows
 
 ## 🚀 Quick Start
@@ -68,6 +69,8 @@ gopen --open-api run
 gopen last
 ```
 
+Tip: use `gopen --list` or `Tab` to see services. Run `gopen init` once to enable project ID completion.
+
 ### Shell Completion
 
 ```bash
@@ -80,6 +83,7 @@ autoload -U compinit && compinit
 gopen generate-completion bash | sudo tee /etc/bash_completion.d/gopen
 
 # Fish
+mkdir -p ~/.config/fish/completions
 gopen generate-completion fish > ~/.config/fish/completions/gopen.fish
 ```
 

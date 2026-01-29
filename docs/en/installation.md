@@ -85,6 +85,7 @@ Set up tab completion for faster command entry:
 
     ```bash
     # Generate completion script
+    mkdir -p ~/.zsh/completions
     gopen generate-completion zsh > ~/.zsh/completions/_gopen
 
     # Load completions (add to ~/.zshrc)
@@ -98,6 +99,7 @@ Set up tab completion for faster command entry:
     gopen generate-completion bash | sudo tee /etc/bash_completion.d/gopen
 
     # Or for user-only installation
+    mkdir -p ~/.local/share/bash-completion/completions
     gopen generate-completion bash > ~/.local/share/bash-completion/completions/gopen
     ```
 
@@ -105,6 +107,7 @@ Set up tab completion for faster command entry:
 
     ```bash
     # Generate completion script
+    mkdir -p ~/.config/fish/completions
     gopen generate-completion fish > ~/.config/fish/completions/gopen.fish
     ```
 
@@ -120,6 +123,8 @@ After setting up completion, you can:
 - Press `Tab` after `gopen` to see available services
 - Type partial service names and press `Tab` to autocomplete
 - See project ID suggestions (when configured)
+
+To enable project ID completion, run `gopen init` once to cache IDs (requires `gcloud`).
 
 ## Verify Installation
 
