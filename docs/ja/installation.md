@@ -85,6 +85,7 @@ cargo install --path .
 
     ```bash
     # 補完スクリプトを生成
+    mkdir -p ~/.zsh/completions
     gopen generate-completion zsh > ~/.zsh/completions/_gopen
 
     # 補完を読み込む（~/.zshrc に追加）
@@ -98,6 +99,7 @@ cargo install --path .
     gopen generate-completion bash | sudo tee /etc/bash_completion.d/gopen
 
     # またはユーザー専用インストール
+    mkdir -p ~/.local/share/bash-completion/completions
     gopen generate-completion bash > ~/.local/share/bash-completion/completions/gopen
     ```
 
@@ -105,6 +107,7 @@ cargo install --path .
 
     ```bash
     # 補完スクリプトを生成
+    mkdir -p ~/.config/fish/completions
     gopen generate-completion fish > ~/.config/fish/completions/gopen.fish
     ```
 
@@ -120,6 +123,8 @@ cargo install --path .
 - `gopen` の後に `Tab` を押して利用可能なサービスを表示
 - 部分的なサービス名を入力して `Tab` を押すと自動補完
 - プロジェクトIDの候補を表示（設定時）
+
+プロジェクトID補完を有効にするには、`gcloud` が入っている状態で `gopen init` を1回実行してキャッシュを作成します。
 
 ## インストール確認
 
