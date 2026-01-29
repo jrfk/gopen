@@ -12,12 +12,12 @@ jobs:
     env:
       TAP_REPO: jrfk/homebrew-tap
       FORMULA_PATH: Formula/gopen.rb
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
 
     steps:
       - name: Download release assets
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           set +e
           for attempt in {1..12}; do
