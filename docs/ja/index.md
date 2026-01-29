@@ -15,8 +15,7 @@ icon: lucide/zap
 === "Homebrew (macOS/Linux)"
 
     ```bash
-    # 準備中
-    brew install gopen
+    brew install jrfk/tap/gopen
     ```
 
 === "Cargo"

@@ -23,6 +23,12 @@
 
 ### Installation
 
+**Homebrew (macOS/Linux)**
+
+```bash
+brew install jrfk/tap/gopen
+```
+
 **From GitHub Releases (Recommended)**
 
 ```bash
@@ -66,6 +72,7 @@ gopen last
 
 ```bash
 # Zsh
+mkdir -p ~/.zsh/completions
 gopen generate-completion zsh > ~/.zsh/completions/_gopen
 autoload -U compinit && compinit
 
@@ -75,6 +82,8 @@ gopen generate-completion bash | sudo tee /etc/bash_completion.d/gopen
 # Fish
 gopen generate-completion fish > ~/.config/fish/completions/gopen.fish
 ```
+
+For project ID completion, run `gopen init` once to cache IDs.
 
 ## 📋 Supported Services
 
@@ -113,7 +122,7 @@ cargo build
 # Run tests
 cargo test
 
-# Test coverage: 91.23% (102 tests)
+# Optional: coverage
 cargo tarpaulin
 
 # Lint

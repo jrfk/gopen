@@ -1,0 +1,84 @@
+name: Update Homebrew Tap
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  update-tap:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TAP_REPO: jrfk/homebrew-tap
+      FORMULA_PATH: Formula/gopen.rb
+
+    steps:
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "gopen-*.tar.gz"
+          ls -la gopen-*.tar.gz
+
+          macos_asset=$(ls gopen-macos-*.tar.gz | head -n 1)
+          linux_asset=$(ls gopen-linux-*.tar.gz | head -n 1)
+
+          echo "MACOS_ASSET=$macos_asset" >> "$GITHUB_ENV"
+          echo "LINUX_ASSET=$linux_asset" >> "$GITHUB_ENV"
+          echo "MACOS_SHA=$(shasum -a 256 "$macos_asset" | awk '{print $1}')" >> "$GITHUB_ENV"
+          echo "LINUX_SHA=$(shasum -a 256 "$linux_asset" | awk '{print $1}')" >> "$GITHUB_ENV"
+
+      - name: Checkout tap repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TAP_REPO }}
+          token: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
+          path: tap
+
+      - name: Update formula
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          macos_asset="${MACOS_ASSET}"
+          linux_asset="${LINUX_ASSET}"
+
+          cat > "tap/${FORMULA_PATH}" <<EOF
+          class Gopen < Formula
+            desc "Open Google Cloud Console services from CLI"
+            homepage "https://github.com/jrfk/gopen"
+            version "${version}"
+
+            on_macos do
+              depends_on arch: :arm64
+              url "https://github.com/jrfk/gopen/releases/download/v${version}/${macos_asset}"
+              sha256 "${MACOS_SHA}"
+            end
+
+            on_linux do
+              depends_on arch: :x86_64
+              url "https://github.com/jrfk/gopen/releases/download/v${version}/${linux_asset}"
+              sha256 "${LINUX_SHA}"
+            end
+
+            def install
+              bin.install "gopen"
+            end
+
+            test do
+              system "#{bin}/gopen", "--version"
+            end
+          end
+          EOF
+
+      - name: Commit and push
+        run: |
+          git -C tap config user.name "github-actions"
+          git -C tap config user.email "github-actions@users.noreply.github.com"
+          git -C tap add "${FORMULA_PATH}"
+          if git -C tap diff --cached --quiet; then
+            echo "No formula changes to commit."
+            exit 0
+          fi
+          git -C tap commit -m "Update gopen formula to v${GITHUB_REF_NAME#v}"
+          git -C tap push
