@@ -308,11 +308,11 @@ toggle.name = "Switch to light mode"
 [[project.extra.alternate]]
 name = "English"
 lang = "en"
-link = "/"
+link = "/gopen/"
 
 [[project.extra.alternate]]
 name = "日本語"
-link = "/ja/"
+link = "/gopen/ja/"
 lang = "ja"
 
 #[[project.extra.social]]
